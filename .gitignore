@@ -1,0 +1,15 @@
+# measurement output
+result_*.json
+layers_*.npz
+!results/result_*.json
+
+# the model is downloaded, never committed
+Qwen3-0.6B/
+*.safetensors
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
