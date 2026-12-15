@@ -41,7 +41,15 @@ rather than of the particular pair of machines.
 
 ## Files
 
-- `result_rtx5090.json` — machine B, as written by `same_bits.py`.
+- `result_laptop-intel.json` — machine A, as written by `same_bits.py`.
+- `result_rtx5090.json` — machine B.
+
+Both are the raw output of the script, so you can check the table above without
+measuring anything yourself:
+
+```bash
+python compare.py results/result_laptop-intel.json results/result_rtx5090.json
+```
 
 The per-layer `layers_*.npz` files are a few hundred megabytes each and are not
 checked in. Re-create them by running the script yourself; `compare.py` falls
