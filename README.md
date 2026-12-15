@@ -92,9 +92,11 @@ RTX 5090 it took 23.9 s where the default path took 4.9 s, so roughly five
 times the cost. Nobody should serve traffic this way.
 
 Correctly rounded activation functions *can* be made to run at a few percent
-overhead instead of several hundred. That work is not in this repository, and
-it is not open source. If that is what you need, the measurements and the
-contact details are at **[exactkernels.com](https://exactkernels.com)**.
+overhead instead of several hundred. That work is described in a technical note
+— [doi:10.5281/zenodo.25204668](https://doi.org/10.5281/zenodo.25204668) — and
+the kernels themselves are not open source. If that is what you need, the
+measurements and the contact details are at
+**[exactkernels.com](https://exactkernels.com)**.
 
 ## Scope, honestly
 
@@ -123,6 +125,10 @@ measure.
 The model is [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) by Alibaba
 Cloud, downloaded at run time and not redistributed here. The forward pass in
 `same_bits.py` is written from the published architecture.
+
+The method behind the fast kernels is published: *Correctly rounded bfloat16
+exponentials and activations at near-native speed on a GPU, verified
+exhaustively*, 14 December 2026, [doi:10.5281/zenodo.25204668](https://doi.org/10.5281/zenodo.25204668).
 
 Code in this repository: MIT, see [LICENSE](LICENSE).
 
