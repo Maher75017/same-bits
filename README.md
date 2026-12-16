@@ -62,8 +62,33 @@ The model (about 1.2 GB) is downloaded on first run. A full run takes a few
 minutes on a GPU and up to a quarter of an hour on a laptop CPU. For a quick
 look, `--prompts 2 --tokens 8` finishes in well under a minute.
 
-You do not need two machines to see something: one machine with two different
-thread counts, two PyTorch versions, or two GPU generations will do.
+### With only one machine
+
+You do not need a second machine. The repository already carries the
+fingerprints of two of them, so one run on yours is enough:
+
+```bash
+python same_bits.py --label mine
+python compare.py result_mine.json results/result_rtx5090.json
+```
+
+Unless your machine is an RTX 5090 on the same PyTorch build, `default` should
+disagree and `consistent` should match. The second one is the interesting
+result: two machines that never met, agreeing on every bf16 value.
+
+With a GPU in the same box, you can also compare the two devices directly:
+
+```bash
+python same_bits.py --label mine-cpu
+python same_bits.py --label mine-gpu --device cuda
+python compare.py result_mine-cpu.json result_mine-gpu.json
+```
+
+**What does not work:** changing only the thread count on the same device. I
+tried, expecting the summation order to shift; at this model size the matrices
+are too small for the library to split the reductions differently, and the two
+runs come out bit-identical in every mode. Batch size is the lever the
+literature uses, and this bench runs one prompt at a time.
 
 ## Why the two modes differ
 
