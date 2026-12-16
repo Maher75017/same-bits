@@ -118,7 +118,7 @@ times the cost. Nobody should serve traffic this way.
 
 Correctly rounded activation functions *can* be made to run at a few percent
 overhead instead of several hundred. That work is described in a technical note
-— [doi:10.5281/zenodo.25204668](https://doi.org/10.5281/zenodo.25204668) — and
+— [doi:10.5281/zenodo.25204667](https://doi.org/10.5281/zenodo.25204667) — and
 the kernels themselves are not open source. If that is what you need, the
 measurements and the contact details are at
 **[exactkernels.com](https://exactkernels.com)**.
@@ -153,7 +153,7 @@ Cloud, downloaded at run time and not redistributed here. The forward pass in
 
 The method behind the fast kernels is published: *Correctly rounded bfloat16
 exponentials and activations at near-native speed on a GPU, verified
-exhaustively*, 14 December 2026, [doi:10.5281/zenodo.25204668](https://doi.org/10.5281/zenodo.25204668).
+exhaustively*, 14 December 2026, [doi:10.5281/zenodo.25204667](https://doi.org/10.5281/zenodo.25204667).
 
 Code in this repository: MIT, see [LICENSE](LICENSE).
 
