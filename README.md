@@ -145,6 +145,24 @@ order of the additions. This bench exists because the other half — whether the
 functions themselves are correctly rounded — is easy to overlook and easy to
 measure.
 
+It turns out to be more than a theoretical concern. The exact GELU is almost
+always written `0.5*x*(1 + erf(x/sqrt(2)))`, and in the negative tail the
+bracket cancels: once `erf` rounds to exactly −1 the sum is exactly 0 and the
+result collapses to zero while the true value is still representable. The same
+expression is in seven independent engines — llama.cpp, Candle, MLX, vLLM,
+SGLang, ncnn and MNN — and in at least one of them the copying is documented in
+the source itself. The position of the cliff is set by the precision the
+arithmetic is carried out in: x = −5.5425944 in float32, but x = −3.109375 in
+bfloat16, which is one input in 1,067 drawn from a standard normal.
+
+The fix is merged in llama.cpp
+([ggml-org/llama.cpp#35117](https://github.com/ggml-org/llama.cpp/pull/35117))
+and proposed at Candle
+([huggingface/candle#4304](https://github.com/huggingface/candle/pull/4304))
+and MLX ([ml-explore/mlx#5206](https://github.com/ml-explore/mlx/pull/5206)).
+Counts per format and the source path in each engine:
+[doi:10.5281/zenodo.25451708](https://doi.org/10.5281/zenodo.25451708).
+
 ## Credits and licence
 
 The model is [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) by Alibaba
