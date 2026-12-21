@@ -158,10 +158,20 @@ bfloat16, which is one input in 1,067 drawn from a standard normal.
 The fix is merged in llama.cpp
 ([ggml-org/llama.cpp#35117](https://github.com/ggml-org/llama.cpp/pull/35117))
 and proposed at Candle
-([huggingface/candle#4304](https://github.com/huggingface/candle/pull/4304))
-and MLX ([ml-explore/mlx#5206](https://github.com/ml-explore/mlx/pull/5206)).
+([huggingface/candle#4304](https://github.com/huggingface/candle/pull/4304)).
 Counts per format and the source path in each engine:
 [doi:10.5281/zenodo.25451708](https://doi.org/10.5281/zenodo.25451708).
+
+The same cancellation is in the tanh form, which is the one that ships: the
+default `gelu` of llama.cpp, PyTorch's `approximate='tanh'`, HuggingFace's
+`gelu_new` and vLLM's `gelu_tanh_and_mul`. It gives up earlier — zero below
+x = −5.1875 in bfloat16 against −5.5625 for the exact form, one input in
+9.4 million from a standard normal against one in 75 million. Measured on two
+vendors over all 4,278,190,082 float32 inputs, the counts of wrong bfloat16
+results differ by 56 out of 10,192,928: the error comes from the arithmetic,
+not from the chip. Fix proposed
+([ggml-org/llama.cpp#35318](https://github.com/ggml-org/llama.cpp/pull/35318)),
+measurements: [doi:10.5281/zenodo.25488433](https://doi.org/10.5281/zenodo.25488433).
 
 ## Credits and licence
 
