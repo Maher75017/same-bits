@@ -160,7 +160,7 @@ The fix is merged in llama.cpp
 and proposed at Candle
 ([huggingface/candle#4304](https://github.com/huggingface/candle/pull/4304)).
 Counts per format and the source path in each engine:
-[doi:10.5281/zenodo.25451708](https://doi.org/10.5281/zenodo.25451708).
+[doi:10.5281/zenodo.25451707](https://doi.org/10.5281/zenodo.25451707).
 
 The same cancellation is in the tanh form, which is the one that ships: the
 default `gelu` of llama.cpp, PyTorch's `approximate='tanh'`, HuggingFace's
@@ -171,7 +171,30 @@ vendors over all 4,278,190,082 float32 inputs, the counts of wrong bfloat16
 results differ by 56 out of 10,192,928: the error comes from the arithmetic,
 not from the chip. Fix proposed
 ([ggml-org/llama.cpp#35318](https://github.com/ggml-org/llama.cpp/pull/35318)),
-measurements: [doi:10.5281/zenodo.25488433](https://doi.org/10.5281/zenodo.25488433).
+measurements: [doi:10.5281/zenodo.25488432](https://doi.org/10.5281/zenodo.25488432).
+
+One derivative along, the same mechanism reaches training. The tanh form of
+GELU differentiates through 1 − tanh²(u), and the rule that PyTorch and
+TensorFlow use, evaluated in float32, makes the gradient wrong by 100 % below
+x = −5.160, where a stable form holds down to x = −10.685. Factoring the
+bracket as (1 − y)(1 + y), as MLX and the default path of JAX do, changes
+nothing: the loss happens inside `tanhf`. The stable form is not new — JAX
+publishes it, behind a flag that is off by default — and on a CPU it is
+cheaper, not dearer:
+[doi:10.5281/zenodo.25571931](https://doi.org/10.5281/zenodo.25571931).
+
+## Technical notes
+
+Each note is on Zenodo with a DOI. The links point at the concept record, so
+they always open the latest version.
+
+| Date | Note | DOI |
+|---|---|---|
+| 14 Dec 2026 | Correctly rounded bfloat16 exponentials and activations at near-native speed on a GPU, verified exhaustively | [10.5281/zenodo.25204667](https://doi.org/10.5281/zenodo.25204667) |
+| 19 Dec 2026 | A cancellation in the exact GELU of llama.cpp: 11,668,892 float32 inputs repaired | [10.5281/zenodo.25450224](https://doi.org/10.5281/zenodo.25450224) |
+| 20 Dec 2026 | One cancellation, seven inference engines: 1 + erf in the exact GELU | [10.5281/zenodo.25451707](https://doi.org/10.5281/zenodo.25451707) |
+| 21 Dec 2026 | 1 + tanh in the default GELU: the same cancellation, eight times more exposed | [10.5281/zenodo.25488432](https://doi.org/10.5281/zenodo.25488432) |
+| 23 Dec 2026 | Cheaper, not dearer: the 1 − tanh² cancellation in the GELU gradient | [10.5281/zenodo.25571931](https://doi.org/10.5281/zenodo.25571931) |
 
 ## Credits and licence
 
